@@ -17,3 +17,5 @@ Welcome to the AngelinaBot wiki!
 7.框架代码更新，发布1.1
 
 8.数据库init方法
+
+9.日常数据清理
