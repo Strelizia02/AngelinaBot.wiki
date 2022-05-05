@@ -12,7 +12,7 @@ Welcome to the AngelinaBot wiki!
 
 5.抽卡次数默认配置问题
 
-6.测试群发消息
+6.群发消息把keywords也带上了的问题
 
 7.框架代码更新，发布1.1
 
