@@ -33,3 +33,5 @@ Welcome to the AngelinaBot wiki!
 15.爬一下prts的语音和立绘
 
 16.新sn-7图没掉落的问题
+
+17.模组也重新画一下，Text该丢弃了
