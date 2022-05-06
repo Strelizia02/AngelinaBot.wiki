@@ -15,3 +15,5 @@ Welcome to the AngelinaBot wiki!
 12.敌人面板查询不彳亍
 
 13.框架不能通过inputstream传图片参
+
+14.公招没结果返回个文字
