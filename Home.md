@@ -11,3 +11,5 @@ Welcome to the AngelinaBot wiki!
 10.禁言单位为妙
 
 11.时装和例会下载失败的问题
+
+12.敌人面板查询不彳亍
