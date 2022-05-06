@@ -33,3 +33,5 @@ Welcome to the AngelinaBot wiki!
 15.新sn-7图没掉落的问题
 
 16.模组也重新画一下，Text该丢弃了
+
+17.windows和linux的一键包
