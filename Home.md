@@ -18,6 +18,8 @@ Welcome to the AngelinaBot wiki!
 
 8.数据库init方法
 
+~~9.每日清空抽卡数据~~
+
 10.禁言单位为妙
 
 11.时装和立绘下载失败的问题
