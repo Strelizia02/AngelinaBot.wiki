@@ -35,3 +35,5 @@ Welcome to the AngelinaBot wiki!
 ~~16.模组也重新画一下，Text该丢弃了~~
 
 17.windows和linux的一键包
+
+18.材料掉率为null
