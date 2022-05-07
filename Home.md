@@ -2,7 +2,7 @@ Welcome to the AngelinaBot wiki!
 
 工作任务：
 
-~~1.更新三重数据的问题~~
+1.更新三重数据的问题(怀疑是sqlite的批量删除语句失效)
 
 ~~2.测试执行sql~~
 
@@ -18,7 +18,7 @@ Welcome to the AngelinaBot wiki!
 
 8.数据库init方法
 
-9.每日清空抽卡数据
+9.每日清空抽卡数据（我怀疑也失效了）
 
 ~~10.禁言单位为妙~~
 
@@ -36,4 +36,4 @@ Welcome to the AngelinaBot wiki!
 
 17.windows和linux的一键包
 
-18.材料掉率为null
+18.材料掉率为null（怀疑sqlite存double有问题，可以改成string试试）
