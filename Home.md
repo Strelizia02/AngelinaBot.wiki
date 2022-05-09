@@ -39,3 +39,5 @@ Welcome to the AngelinaBot wiki!
 ~~18.材料掉率为null（怀疑sqlite存double有问题，可以改成string试试）~~
 
 **19.技能加成有精度损失，建议直接改为String传参**
+
+**19.执行sql改为angelina库，arknigths库遇事不决就重干**
