@@ -24,7 +24,7 @@ B站动态监听
 
 [附加功能](https://github.com/Strelizia02/AngelinaBot/wiki/%E9%99%84%E5%8A%A0%E5%8A%9F%E8%83%BD)
 
-其他游戏无关功能。
+其他游戏无关的娱乐性质功能。
 
 ***
 
