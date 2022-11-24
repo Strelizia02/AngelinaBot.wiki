@@ -467,4 +467,322 @@ class Soldier extends Chess {
         }
     }
 }
+
+class Board {
+    private final Chess[][] board = new Chess[9][10];
+
+    private Long p1;
+
+    private  Long p2;
+
+    //本次该红走棋
+    public boolean next = true;
+
+    public Board(Long p1, Long p2) {
+        //初始化棋盘
+        this.p1 = p1;
+        this.p2 = p2;
+        board[0][0] = new Car(true, 0, 0);
+        board[0][2] = new Car(true, 0, 2);
+        board[4][2] = new Car(true, 4, 2);
+        board[4][0] = new Car(true, 4, 0);
+        board[0][4] = new Car(true, 0, 4);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int j = 9; j >= 0; j--) {
+            sb.append(j);
+            for (int i = 0; i < 9; i++) {
+                if (board[i][j] == null) {
+                    sb.append("口");
+                } else {
+                    sb.append(board[i][j]);
+                }
+            }
+            sb.append("\n");
+        }
+        sb.append(" 九八七六五四三二一");
+        return sb.toString();
+    }
+
+    public Info move(String order, Long user) {
+        //移动棋子方法
+        boolean isRed;
+
+        //先判断是红棋还是黑棋
+        if (user.equals(p1)) {
+            isRed = true;
+        } else if (user.equals(p2)) {
+            isRed = false;
+        } else {
+            return new Info(false, "没这个玩家");
+        }
+
+        if (isRed != next) {
+            return new Info(false, "还没轮到你");
+        }
+
+        //正则分析一下指令
+        Pattern pattern = Pattern.compile("[车車馬马相象仕士将帅砲炮兵卒前中后一二三四五六七八九][车車馬马相象仕士将帅砲炮兵卒前中后一二三四五六七八九][进退平][一二三四五六七八九]");
+        Matcher matcher = pattern.matcher(order);
+        if (!matcher.matches()) {
+            return new Info(false, "指令错误");
+        }
+
+        //获取选择的那枚棋
+        Info info = getChess(board, isRed, order.charAt(0), order.charAt(1));
+        if (!info.b) {
+            //如果选不到，就寄
+            return info;
+        }
+
+        Chess chess = info.chess;
+
+        switch (order.charAt(2)) {
+            case '进':
+                Info forward = chess.forward(board, isRed, order.charAt(3));
+                if (forward.b) {
+                    next = !isRed;
+                }
+                return forward;
+            case '退':
+                Info back = chess.back(board, isRed, order.charAt(3));
+                if (back.b) {
+                    next = !isRed;
+                }
+                return back;
+            case '平':
+                Info lateral = chess.lateral(board, isRed, order.charAt(3));
+                if (lateral.b) {
+                    next = !isRed;
+                }
+                return lateral;
+        }
+
+        return new Info(false, "离谱");
+    }
+
+    /**
+     * 四字棋谱法：
+     * 正常情况，采用【炮五进一】这种方式来记录棋谱
+     * 前二字用于标记棋子，后二位标识行进方式
+     * 因四子棋谱是历史计法，因此从右往左数。
+     *
+     * 1.标记：
+     *  1.1正常情况
+     *      第一个字是棋子名，第二个字指带横轴位置。
+     *      例如【炮八平五】：【炮】是棋子名，【五】是指第五路，此处指位于第五路的炮。
+     *  1.2重复棋子
+     *      有时两个棋子会走在同一路，此时第一个字用【前后】表示，第二个字是棋子名。
+     *      例如【前车进五】：【前车】是指两个车在同一路的时候，前面的那一个车。
+     *  1.3三卒
+     *      卒存在五个，因此可能三卒同路，此时采用【前中后】表示。
+     *      例如【中卒平一】：【中卒】是指三卒同路时，中间那个卒。
+     *  1.4多路双卒
+     *      有时可能有位于不同路的卒有重叠的情况，如图：
+     *
+     *      卒口卒卒
+     *      卒口口卒
+     *      四三二一
+     *
+     *      左上角的卒就是【四前】，右下角的卒就是【一后】
+     *   1.5二三卒
+     *      卒口口卒
+     *      卒口口卒
+     *      口口口卒
+     *      四三二一
+     *
+     *      左上角的卒就是【四前】，右中的卒就是【一中】
+     *
+     *  1.5 四卒
+     *      当出现四、五个卒同路的时候，第一个卒为前卒，最后一个卒为后卒，中间的按照顺序。
+     *      如【前卒】【二卒】【三卒】【四卒】【后卒】
+     */
+    public Info getChess(Chess[][] board, boolean isRed, char order1, char order2) {
+        List<Character> characters = new ArrayList<Character>(){
+            private static final long serialVersionUID = 5837432892626182324L;
+
+            {
+            add('一');
+            add('二');
+            add('三');
+            add('四');
+            add('五');
+            add('六');
+            add('七');
+            add('八');
+            add('九');
+        }};
+        if (order1 == '前' || order1 == '后' || order1 == '中' || ((order1 == '二' || order1 == '三' || order1 == '四') && order2 == '卒')) {
+            //当命令为【前X】、【中X】、【后X】或【二卒】、【三卒】、【四卒】
+            List<List<Chess>> boardList = new ArrayList<>();
+            for (int i = 0; i < board.length; i++) {
+                //遍历所有列，查看列里面的同路棋子有多少
+                List<Chess> chessList = new ArrayList<>();
+                for (int j = 0; j < board[0].length; j++) {
+                    if (board[j][i] != null && board[j][i].name == order2 && isRed == board[j][i].isRed) {
+                        chessList.add(board[j][i]);
+                    }
+                }
+                //同一路有两个及以上棋子才行
+                if (chessList.size() > 1) {
+                    boardList.add(chessList);
+                }
+            }
+
+            if (boardList.size() == 0) {
+                return new Info(false, "没有同路的" + order2);
+            }
+
+            if (boardList.size() >= 2) {
+                return new Info(false, "有多路同路的" + order2 + "请指定路数，如【四前平一】");
+            }
+
+            List<Chess> chessList = boardList.get(0);
+
+            if (order1 == '前' && isRed || order1 == '后' && !isRed) {
+                //因为数组是从底往上数的，因此红子的前和黑子的后，即为数组中的最后一个
+                return new Info(true, chessList.get(chessList.size() - 1), "成功");
+            } else if ((order1 == '二' || order1 == '中') && isRed) {
+                //红子的二和中，即为数组中的倒数第二个
+                if (chessList.size() > 2) {
+                    return new Info(true, chessList.get(chessList.size() - 2), "成功");
+                } else {
+                    return new Info(false, "没有同路的第二颗子" + order2);
+                }
+            } else if (order1 == '二' || order1 == '中') {
+                //黑子的二和中，即为数组中的第二个
+                if (chessList.size() > 2) {
+                    return new Info(true, chessList.get(1), "成功");
+                } else {
+                    return new Info(false, "没有同路的第二颗子" + order2);
+                }
+            } else if (order1 == '三' && isRed) {
+                //红子的三，即为数组中的倒数第三个
+                if (chessList.size() > 3) {
+                    return new Info(true, chessList.get(chessList.size() - 3), "成功");
+                } else {
+                    return new Info(false, "没有同路的第三颗子" + order2);
+                }
+            } else if (order1 == '三') {
+                //黑子的三，即为数组中的第三个
+                if (chessList.size() > 3) {
+                    return new Info(true, chessList.get(2), "成功");
+                } else {
+                    return new Info(false, "没有同路的第三颗子" + order2);
+                }
+            } else if (order1 == '四' && isRed) {
+                //红子的四，即为数组中的倒数第四个
+                if (chessList.size() > 4) {
+                    return new Info(true, chessList.get(chessList.size() - 4), "成功");
+                } else {
+                    return new Info(false, "没有同路的第四颗子" + order2);
+                }
+            } else if (order1 == '四') {
+                //黑子的四，即为数组中的第四个
+                if (chessList.size() > 4) {
+                    return new Info(true, chessList.get(3), "成功");
+                } else {
+                    return new Info(false, "没有同路的第四颗子" + order2);
+                }
+            }else {
+                //红子的后和黑子的前，即为数组中的第一个
+                return new Info(true, chessList.get(0), "成功");
+            }
+        } else if ((order2 == '前' || order2 == '后' || order2 == '中') && characters.contains(order1)) {
+            //判断【X前】、【X中】、【X后】这种
+            List<Chess> chessList = new ArrayList<>();
+            for (int i = 0; i < board.length; i++) {
+                int xi;
+                if (isRed) {
+                    xi = 9 - Board.getIntByCh(order1);
+                } else {
+                    xi = Board.getIntByCh(order1) - 1;
+                }
+                Chess chess = board[xi][i];
+                if (chess != null && chess.isRed == isRed && (chess.name == '兵' || chess.name == '卒')) {
+                    chessList.add(chess);
+                }
+            }
+            if (order2 == '后' && isRed || order2 == '前' && isRed) {
+                if (chessList.size() > 1) {
+                    return new Info(true, chessList.get(0), "成功");
+                } else {
+                    return new Info(false, "指定列无同路棋子");
+                }
+            } else if (order2 == '中') {
+                if (chessList.size() > 2) {
+                    return new Info(true, chessList.get(1), "成功");
+                } else {
+                    return new Info(false, "指定列无同路棋子");
+                }
+            } else {
+                if (chessList.size() > 1) {
+                    return new Info(true, chessList.get(chessList.size() - 1), "成功");
+                } else {
+                    return new Info(false, "指定列无同路棋子");
+                }
+            }
+        } else {
+            List<Chess> chessList = new ArrayList<>();
+            //普通的选子，比如"车五"
+            int x = getIntByCh(order2) - 1;
+            if (isRed) {
+                x = 8 - x;
+            }
+            for (int i = 0; i < board[0].length; i++) {
+                if (board[x][i] != null && board[x][i].name == order1 && isRed == board[x][i].isRed) {
+                    chessList.add(board[x][i]);
+                }
+            }
+            if (chessList.size() > 1) {
+                return new Info(false, "可选的太多了");
+            }
+
+            if (chessList.size() == 0) {
+                return new Info(false, "没这颗子");
+            }
+
+            return new Info(true, chessList.get(0), "成功");
+        }
+    }
+
+    public static int getIntByCh(char order) {
+        //汉字转int
+        int x = 0;
+        switch (order) {
+            case '一':
+                x = 1;
+                break;
+            case '二':
+                x = 2;
+                break;
+            case '三':
+                x = 3;
+                break;
+            case '四':
+                x = 4;
+                break;
+            case '五':
+                x = 5;
+                break;
+            case '六':
+                x = 6;
+                break;
+            case '七':
+                x = 7;
+                break;
+            case '八':
+                x = 8;
+                break;
+            case '九':
+                x = 9;
+                break;
+        }
+        return x;
+    }
+
+}
 ```
