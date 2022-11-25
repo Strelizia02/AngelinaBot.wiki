@@ -1,4 +1,34 @@
 ```java
+class Move {
+    int startX;
+
+    int startY;
+
+    int endX;
+
+    int endY;
+
+    Chess move;
+
+    Chess eat;
+
+    //谁走的
+    Long player;
+
+    @Override
+    public String toString() {
+        return "Move{" +
+                "startX=" + startX +
+                ", startY=" + startY +
+                ", endX=" + endX +
+                ", endY=" + endY +
+                ", move=" + move +
+                ", eat=" + eat +
+                ", player=" + player +
+                '}';
+    }
+}
+
 class Defenders extends Chess {
 
     public Defenders(boolean isRed, int x, int y) {
@@ -471,9 +501,15 @@ class Soldier extends Chess {
 class Board {
     private final Chess[][] board = new Chess[9][10];
 
-    private Long p1;
+    private final Long p1;
 
-    private  Long p2;
+    private final Long p2;
+
+    //结构化棋谱，用于悔棋
+    public final Stack<Move> chessStack = new Stack<>();
+
+    //文字棋谱，记录
+    public final Stack<String> chessManual = new Stack<>();
 
     //本次该红走棋
     public boolean next = true;
@@ -508,6 +544,9 @@ class Board {
     }
 
     public Info move(String order, Long user) {
+        Move move = new Move();
+        move.player = user;
+
         //移动棋子方法
         boolean isRed;
 
@@ -538,30 +577,46 @@ class Board {
             return info;
         }
 
-        Chess chess = info.chess;
+        Chess chess = move.move = info.chess;
 
+        Info chessInfo;
         switch (order.charAt(2)) {
             case '进':
-                Info forward = chess.forward(board, isRed, order.charAt(3));
-                if (forward.b) {
-                    next = !isRed;
-                }
-                return forward;
+                chessInfo = chess.forward(board, isRed, order.charAt(3), move);
+                break;
             case '退':
-                Info back = chess.back(board, isRed, order.charAt(3));
-                if (back.b) {
-                    next = !isRed;
-                }
-                return back;
+                chessInfo = chess.back(board, isRed, order.charAt(3), move);
+                break;
             case '平':
-                Info lateral = chess.lateral(board, isRed, order.charAt(3));
-                if (lateral.b) {
-                    next = !isRed;
-                }
-                return lateral;
+                chessInfo = chess.lateral(board, isRed, order.charAt(3), move);
+                break;
+            default:
+                chessInfo = new Info(false, "命令无效");
+                break;
         }
 
-        return new Info(false, "离谱");
+        if (chessInfo.b) {
+            next = !isRed;
+            chessManual.add(order);
+            chessStack.add(move);
+        }
+
+        return chessInfo;
+    }
+
+    //悔棋方法
+    public Info backOff(Chess[][] board, Long user) {
+        Move pop = chessStack.pop();
+        if (!pop.player.equals(user)) {
+            return new Info(false, "没轮到你");
+        }
+        board[pop.startX][pop.startY] = pop.move;
+        pop.eat.x = pop.startX;
+        pop.eat.y = pop.startY;
+
+        board[pop.endX][pop.endY] = pop.eat;
+        chessManual.pop();
+        return new Info(true, "悔棋成功");
     }
 
     /**
@@ -784,5 +839,219 @@ class Board {
         return x;
     }
 
+}
+
+abstract class Chess {
+    ///抽象棋子类，所有棋子都继承他
+    char name;
+    boolean isRed;
+
+    int x;
+    int y;
+
+    //前进方法
+    public abstract Info forward(Chess[][] board, boolean isRed, char order, Move move);
+
+    //后退方法
+    public abstract Info back(Chess[][] board, boolean isRed, char order, Move move);
+
+    //平移方法
+    public abstract Info lateral(Chess[][] board, boolean isRed, char order, Move move);
+
+    //判断路程是否通畅
+    public abstract Info isUnblocked(Chess[][] board, int starX, int starY, int endX, int endY);
+
+    //包装一下，每次都调用这个方法，判断如果不阻挡可以行走，那就直接写入棋谱
+    public Info isUnblockedWithMove(Chess[][] board, int starX, int starY, int endX, int endY, Move move) {
+        Info info = isUnblocked(board, starX, starY, endX, endY);
+        if (info.b) {
+            move.startX = starX;
+            move.startY = starY;
+
+            move.endX = endX;
+            move.endY = endY;
+
+            move.eat = board[endX][endY];
+        }
+        return info;
+    }
+
+    @Override
+    public String toString() {
+        return "" + name;
+    }
+}
+
+abstract class Chess {
+    ///抽象棋子类，所有棋子都继承他
+    char name;
+    boolean isRed;
+
+    int x;
+    int y;
+
+    //前进方法
+    public abstract Info forward(Chess[][] board, boolean isRed, char order, Move move);
+
+    //后退方法
+    public abstract Info back(Chess[][] board, boolean isRed, char order, Move move);
+
+    //平移方法
+    public abstract Info lateral(Chess[][] board, boolean isRed, char order, Move move);
+
+    //判断路程是否通畅
+    public abstract Info isUnblocked(Chess[][] board, int starX, int starY, int endX, int endY);
+
+    //包装一下，每次都调用这个方法，判断如果不阻挡可以行走，那就直接写入棋谱
+    public Info isUnblockedWithMove(Chess[][] board, int starX, int starY, int endX, int endY, Move move) {
+        Info info = isUnblocked(board, starX, starY, endX, endY);
+        if (info.b) {
+            move.startX = starX;
+            move.startY = starY;
+
+            move.endX = endX;
+            move.endY = endY;
+
+            move.eat = board[endX][endY];
+        }
+        return info;
+    }
+
+    @Override
+    public String toString() {
+        return "" + name;
+    }
+}
+
+class Car extends Chess {
+
+    public Car(boolean isRed, int x, int y) {
+        this.isRed = isRed;
+        this.x = x;
+        this.y = y;
+        this.name = '卒';
+    }
+
+    @Override
+    public Info forward(Chess[][] board, boolean isRed, char order, Move move) {
+        int step = Board.getIntByCh(order);
+        //未来的地址
+        int yi;
+        if (isRed) {
+            yi = y + step;
+            if (yi > 9) {
+                return new Info(false, "越界了");
+            }
+        } else {
+            yi = y - step;
+            if (yi < 0) {
+                return new Info(false, "越界了");
+            }
+        }
+
+        Info info = isUnblockedWithMove(board, x, y, x, yi, move);
+        if (info.b) {
+            board[x][yi] = this;
+            board[x][y] = null;
+            y = yi;
+        }
+        return info;
+    }
+
+    @Override
+    public Info back(Chess[][] board, boolean isRed, char order, Move move) {
+        int step = Board.getIntByCh(order);
+        int yi;
+        if (!isRed) {
+            if (y + step <= 9) {
+                yi = y + step;
+            } else {
+                return new Info(false, "越界了");
+            }
+        } else {
+            if (y - step >= 0) {
+                yi = y - step;
+            } else {
+                return new Info(false, "越界了");
+            }
+        }
+
+        Info info = isUnblockedWithMove(board, x, y, x, yi, move);
+        if (info.b) {
+            board[x][yi] = this;
+            board[x][y] = null;
+            y = yi;
+        }
+
+        return info;
+    }
+
+    @Override
+    public Info lateral(Chess[][] board, boolean isRed, char order, Move move) {
+        int step = Board.getIntByCh(order);
+        int xi;
+        if (isRed) {
+            xi = 9 - step;
+        } else {
+            xi = step - 1;
+        }
+
+        Info info = isUnblockedWithMove(board, x, y, xi, y, move);
+        if (info.b) {
+            board[xi][y] = this;
+            board[x][y] = null;
+            x = xi;
+        }
+        return info;
+    }
+
+    @Override
+    public Info isUnblocked(Chess[][] board, int starX, int starY, int endX, int endY) {
+        if (starX == endX && starY == endY) {
+            return new Info(false, "您搁着原地踏步？");
+        }
+
+        if (starX == endX) {
+            int max = endY;
+            int min = starY;
+            if (starY > endY) {
+                max = starY;
+                min = endY;
+            }
+            for (int j = min + 1; j < max; j++) {
+                if (board[starX][j] != null) {
+                    return new Info(false, "有阻挡");
+                }
+            }
+        }
+
+        if (starY == endY) {
+            int max = endX;
+            int min = starX;
+            if (starX > endX) {
+                max = starX;
+                min = endX;
+            }
+            for (int i = min + 1; i < max; i++) {
+                if (board[i][starY] != null) {
+                    return new Info(false, "有阻挡");
+                }
+            }
+        }
+
+        if (board[endX][endY] != null && board[endX][endY].isRed == this.isRed) {
+            return new Info(false, "你不能吃自己的子");
+        }
+        return new Info(true, "可行");
+    }
+
+    @Override
+    public String toString() {
+        if (isRed) {
+            return "车";
+        } else {
+            return "車";
+        }
+    }
 }
 ```
