@@ -210,9 +210,13 @@ Bot需要有登录验证功能，用户在中心仓登录时，中心仓针对�
 
 展示所有bot，注意，此处一个Bot包含多个qq号或频道号，要有层级显示，比如：
 Bot1 id：xxxxx
+
     qq: 123456 在线 IPAD Mirai
+
     qq:7890JQ 在线 私域 QQchannle
+
 Bot2 id：xxxxx
+
     qq: 1233126 离线 MACOS Mirai
 
 #### 4.2功能详情
