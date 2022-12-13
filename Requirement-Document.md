@@ -1,5 +1,9 @@
 # 中心仓主页
 
+## 架构
+
+SpringBoot + Mybatis + Mysql + Redis + RabbitMQ
+
 ## 后端需求
 
 ### 中心仓需求
