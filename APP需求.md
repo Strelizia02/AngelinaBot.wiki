@@ -96,6 +96,8 @@ amount
 
 create_user
 
+shopping_user
+
 ## user_comment
 
 id
@@ -107,4 +109,3 @@ to_user
 level
 
 comment
-
