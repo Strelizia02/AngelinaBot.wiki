@@ -96,7 +96,17 @@ amount
 
 create_user
 
-shopping_user
+## history
+
+id
+
+time
+
+description
+
+link_id
+
+link_type
 
 ## user_comment
 
