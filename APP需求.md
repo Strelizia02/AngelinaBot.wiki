@@ -92,7 +92,7 @@ is_admin
 
 type家庭角色
 
-## mission任务表
+## mission全部任务表
 
 id
 
@@ -106,21 +106,47 @@ family_id
 
 create_user
 
-type日常/悬赏
+count当前可接受的次数
 
-do_user执行人
+max最大次数
+
+is_delete
+
+## doing_mission已接受任务
+
+id
+
+mission_id
+
+user_id执行人
+
+done_time完成时间
 
 done_evidence完成举证
 
-evidence_imgs照片举证
+done_imgs照片举证
 
-scroe完成得分（1-5分，发布人对执行结果打分）
+done_score完成得分（1-5分，发布人对执行结果打分）
 
 done_comment对完成结果评论
 
-level评价等级（1-5分，执行人对结果满意程度）
+comment_time打分时间
 
-comment执行人评论
+feedback_score反馈等级（1-5分，执行人对结果满意程度）
+
+feedback执行人反馈
+
+feedback_time反馈时间
+
+## daily_mission日常任务刷新表
+
+mission_id
+
+start_time开始时间
+
+cycle刷新周期(天)
+
+open是否开启
 
 ## goods商品表
 
@@ -152,7 +178,7 @@ link_id可以连接到哪个id
 
 link_type连接类型（任务/商品/订单）
 
-## image照片表
+## image图片表
 
 id
 
