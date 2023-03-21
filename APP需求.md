@@ -110,6 +110,8 @@ count当前可接受的次数
 
 max最大次数
 
+deadline时间戳
+
 is_delete
 
 ## doing_mission已接受任务
@@ -147,6 +149,8 @@ start_time开始时间
 cycle刷新周期(天)
 
 open是否开启
+
+is_delete
 
 ## goods商品表
 
@@ -205,3 +209,5 @@ cashing_imgs照片
 level服务评价等级
 
 comment评论
+
+is_delete
