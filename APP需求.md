@@ -88,7 +88,9 @@ family_id
 
 user_id
 
-user_type
+is_admin
+
+type家庭角色
 
 ## mission任务表
 
@@ -99,6 +101,8 @@ title
 description
 
 amount奖励
+
+family_id
 
 create_user
 
@@ -124,6 +128,8 @@ id
 
 title
 
+family_id
+
 description
 
 amount价格
@@ -138,9 +144,13 @@ time
 
 description
 
+user_id
+
+family_id
+
 link_id可以连接到哪个id
 
-link_type连接类型（任务/商品/个人）
+link_type连接类型（任务/商品/订单）
 
 ## image照片表
 
