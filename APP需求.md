@@ -60,7 +60,7 @@
 
 # 数据库设计
 
-## user
+## user用户表
 
 id
 
@@ -70,21 +70,9 @@ pwd
 
 name
 
-amount
+amount余额
 
-## mission
-
-id
-
-title
-
-description
-
-amount
-
-create_user
-
-## goods
+## mission任务表
 
 id
 
@@ -92,11 +80,39 @@ title
 
 description
 
-amount
+amount奖励
 
 create_user
 
-## history
+type日常/悬赏
+
+do_user执行人
+
+done_evidence完成举证
+
+evidence_imgs照片举证
+
+scroe完成得分（1-5分，发布人对执行结果打分）
+
+done_comment对完成结果评论
+
+level评价等级（1-5分，执行人对结果满意程度）
+
+comment执行人评论
+
+## goods商品表
+
+id
+
+title
+
+description
+
+amount价格
+
+create_user
+
+## history历史记录表
 
 id
 
@@ -104,18 +120,30 @@ time
 
 description
 
-link_id
+link_id可以连接到哪个id
 
-link_type
+link_type连接类型（任务/商品/个人）
 
-## user_comment
+## image照片表
 
 id
 
-from_user
+path
 
-to_user
+name
 
-level
+## orders订单表
 
-comment
+id
+
+user_id
+
+goods_id
+
+order_time下单时间
+
+cashing_time兑现时间
+
+cashing_evidence兑现举证
+
+cashing_imgs照片
