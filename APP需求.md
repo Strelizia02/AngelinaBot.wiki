@@ -70,7 +70,25 @@ pwd
 
 name
 
+img头像
+
 amount余额
+
+## family家庭表
+
+id
+
+name
+
+## family_user家庭关系表
+
+id
+
+family_id
+
+user_id
+
+user_type
 
 ## mission任务表
 
@@ -148,3 +166,6 @@ cashing_evidence兑现举证
 
 cashing_imgs照片
 
+level服务评价等级
+
+comment评论
