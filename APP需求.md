@@ -80,6 +80,8 @@ id
 
 name
 
+productivity总生产力=完成的所有任务积分总和
+
 ## family_user家庭关系表
 
 id
