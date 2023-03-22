@@ -60,6 +60,16 @@
 
 个人商店列表
 
+# 订单逻辑
+
+from发布日常任务 - to接受任务 - to兑现任务 - 给to加分 - from评分
+
+from发布悬赏任务 - to接受任务 - to兑现任务 - from评分 - 给to加分
+
+from发布商品 - to购买 - from兑现 - to评分 - 给from加分，to扣分
+
+from发布菜单 - to点菜 - from兑现 - 给from加分 - 多人评分
+
 # 数据库设计
 
 ## user用户表
@@ -96,7 +106,7 @@ is_admin
 
 type家庭角色
 
-## mission全部任务表
+## mission任务表
 
 id
 
@@ -104,7 +114,7 @@ title
 
 description
 
-amount奖励
+price奖励
 
 family_id
 
@@ -116,33 +126,79 @@ max最大次数
 
 deadline时间戳
 
+type日常/悬赏
+
 is_delete
 
-## doing_mission已接受任务
+## cook菜单表
 
 id
 
-mission_id
+user_id
 
-user_id执行人
+title
 
-done_time完成时间
+price
 
-done_evidence完成举证
+## goods商品表
 
-done_imgs照片举证
+id
 
-done_score完成得分（1-5分，发布人对执行结果打分）
+title
 
-done_comment对完成结果评论
+family_id
 
-comment_time打分时间
+description
 
-feedback_score反馈等级（1-5分，执行人对结果满意程度）
+price价格
 
-feedback执行人反馈
+create_user
 
-feedback_time反馈时间
+## orders订单表
+
+id
+
+from_user_id
+
+to_user_id
+
+status状态（未完成，已完成）
+
+type_id
+
+type任务/商品/菜单
+
+order_time下单时间
+
+cashing_time兑现时间
+
+cashing_evidence兑现举证
+
+cashing_imgs照片
+
+cashing_user兑现人
+
+## comment评论表
+
+id
+
+order_id
+
+user_id
+
+comment
+
+images
+
+## amount_flow积分流水
+
+id
+
+user_id
+
+order_id
+
+num
 
 ## daily_mission日常任务刷新表
 
@@ -155,20 +211,6 @@ cycle刷新周期(天)
 open是否开启
 
 is_delete
-
-## goods商品表
-
-id
-
-title
-
-family_id
-
-description
-
-amount价格
-
-create_user
 
 ## history历史记录表
 
@@ -193,25 +235,3 @@ id
 path
 
 name
-
-## orders订单表
-
-id
-
-user_id
-
-goods_id
-
-order_time下单时间
-
-cashing_time兑现时间
-
-cashing_evidence兑现举证
-
-cashing_imgs照片
-
-level服务评价等级
-
-comment评论
-
-is_delete
