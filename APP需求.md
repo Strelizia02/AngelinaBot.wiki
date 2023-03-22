@@ -146,6 +146,8 @@ id
 
 title
 
+imgs
+
 family_id
 
 description
@@ -188,6 +190,8 @@ user_id
 
 comment
 
+level打分
+
 images
 
 ## amount_flow积分流水
@@ -208,7 +212,7 @@ start_time开始时间
 
 cycle刷新周期(天)
 
-open是否开启
+is_open是否开启
 
 is_delete
 
@@ -235,3 +239,65 @@ id
 path
 
 name
+
+# 接口
+
+register(phone, pwd, name)
+
+login(phone, pwd)
+
+logout()
+
+getImageByid(img_id)
+
+editUserInfo(name, img)
+
+
+createFamily(name)
+
+editFamily(name)
+
+List<Family> getMyFamilies()
+
+Family getFamily()
+
+addFamilyMember(familyId, phone, name, type, isAdmin)
+
+removeFamilyMember(familyId, phone)
+
+
+addDailyMission(family_id, title, text, Image, price, start_time, cycle);
+
+addRewardMission(family_id, title, text, Image, price, deadline)
+
+closeDailyMisson(misson_id)
+
+openDailyMisson(misson_id)
+
+removeDailyMisson(misson_id)
+
+List<Mission> getDailyMission(family_id)
+
+List<Mission> getRewardMission(family_id)
+
+removeRewardMisson(misson_id)
+
+acceptMission(mission_id)
+
+reacceptMission(order_id)
+
+doneMission(order_id, text, imgs[])
+
+commentMisson(order_id, text, imgs[])
+
+
+addGoods(family_id, name, description, goodsImgs[], price)
+
+removeGoods(goods_id)
+
+editGoods(goods_id, name, description, goodsImgs[], price)
+
+getGoods(user_id)
+
+buyGoods(goods_id)
+
