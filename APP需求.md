@@ -130,7 +130,7 @@ type日常/悬赏
 
 is_delete
 
-## cook菜单表
+## food菜单表
 
 id
 
@@ -301,3 +301,20 @@ getGoods(user_id)
 
 buyGoods(goods_id)
 
+
+addFood(name, img, price)
+
+editFood(food_id, name, img, price)
+
+removeFood(food_id)
+
+getFoods(user_id)
+
+orderFood(food_id)
+
+cookieFood(order_id)
+
+
+getHistoryByFamily()
+
+getHistoryByUserAndFamily(user_id)
