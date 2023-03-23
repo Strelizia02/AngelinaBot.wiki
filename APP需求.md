@@ -287,8 +287,8 @@ name
 | removeRewardMisson | 删除悬赏任务 | token | misson_id | True/False |
 | closeDailyMisson| 关闭日常任务 | token | misson_id | True/False |
 | openDailyMisson| 开启日常任务 | token | misson_id | True/False |
-| getDailyMission | 获取日常任务表 | token | 无 | List<Mission> |
-| getRewardMission | 获取悬赏任务表 | token | 无 | List<Mission> |
+| getDailyMission | 获取日常任务表 | token | current, page | List<Mission> |
+| getRewardMission | 获取悬赏任务表 | token | current, page | List<Mission> |
 | acceptMission | 接受任务 | token | mission_id | True/False |
 | reacceptMission | 取消接受任务 | token | order_id | True/False |
 | doneMission | 交付任务 | token | order_id, text, imgs[] | True/False |
@@ -301,7 +301,7 @@ name
 | addGoods | 添加商品 | token | name, description, goodsImgs[], price | True/False |
 | removeGoods | 删除商品 | token | goodsId | True/False |
 | editGoods | 编辑商品 | token | goodsId, name, description, goodsImgs[], price | True/False |
-| getGoods | 获取用户全部商品 | token | userId | List<Goods> |
+| getGoods | 获取用户全部商品 | token | userId, current, page | List<Goods> |
 | buyGoods | 购买商品 | token | goods_id | True/False |
 | returnGoods | 取消购买 | token | order_id | True/False |
 | deliverGoods | 交付商品 | token | order_id, text, imgs[] | True/False |
@@ -314,7 +314,7 @@ name
 | addFood | 添加菜单 | token | name, img, price | True/False |
 | editFood | 编辑菜单 | token | food_id, name, img, price | True/False |
 | removeFood | 删除菜单 | token | food_id | True/False |
-| getFoods | 获取某用户的菜单 | token | user_id| List<Food> |
+| getFoods | 获取某用户的菜单 | token | userId, current, page | List<Food> |
 | orderFood | 点菜 | token | food_id | True/False |
 | cookieFood | 菜品交付 | token | order_id | True/False |
 | CommentFood | 评价菜品 | token | order_id, text, imgs[] | True/False |
