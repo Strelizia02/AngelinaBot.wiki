@@ -110,7 +110,7 @@ is_admin
 
 family_name家庭中的名字
 
-## 家庭加入申请表
+## family_invite家庭加入申请表
 
 id
 
@@ -288,11 +288,13 @@ name
 | getMyFamilies | 获取用户相关家庭 | token | 无 | List<Family> |
 | chengeFamily | 切换用户当前家庭 | token | familyId | True/False |
 | inviteFamilyMember | 邀请成员 | token | familyId, userId | True/False |
-| agreeInvite | 同意/拒绝邀请 | token | agree | True/False |
 | editFamilyMember | 修改成员信息 | token | familyId, userId, familyName, isAdmin | True/False |
 | editFamilySelf | 修改自身信息 | token | familyId, userId, familyName | True/False |
 | removeFamilyMember | 删除成员 | token | familyId, userId | True/False |
 | joinFamily | 加入家庭 | token | familyId, userId | True/False |
+| getInvite | 获取未处理请求 | token | 无 | List<Invite> |
+| getAllInvite | 获取全部请求 | token | 无 | List<Invite> |
+| agreeInvite | 同意/拒绝邀请 | token | agree | True/False |
 | getFamilyMember | 获取家庭全部成员 | token | familyId | List<User> |
 
 ## 任务
