@@ -94,6 +94,8 @@ id
 
 name
 
+create_user
+
 productivity总生产力=完成的所有任务积分总和
 
 ## family_user家庭关系表
@@ -107,6 +109,20 @@ user_id
 is_admin
 
 family_name家庭中的名字
+
+## 家庭加入申请表
+
+id
+
+family_id
+
+to_user_id
+
+from_user_id
+
+add_user_id
+
+agree
 
 ## mission任务表
 
@@ -271,8 +287,12 @@ name
 | removeFamily | 删除一个家庭 | token | familyId | True/False |
 | getMyFamilies | 获取用户相关家庭 | token | 无 | List<Family> |
 | chengeFamily | 切换用户当前家庭 | token | familyId | True/False |
-| addFamilyMember | 添加一个成员 | token | familyId, userId, familyName, isAdmin | True/False |
-| removeFamilyMember | 删除一个成员 | token | familyId, userId | True/False |
+| inviteFamilyMember | 邀请成员 | token | familyId, userId | True/False |
+| agreeInvite | 同意/拒绝邀请 | token | agree | True/False |
+| editFamilyMember | 修改成员信息 | token | familyId, userId, familyName, isAdmin | True/False |
+| editFamilySelf | 修改自身信息 | token | familyId, userId, familyName | True/False |
+| removeFamilyMember | 删除成员 | token | familyId, userId | True/False |
+| joinFamily | 加入家庭 | token | familyId, userId | True/False |
 | getFamilyMember | 获取家庭全部成员 | token | familyId | List<User> |
 
 ## 任务
