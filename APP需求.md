@@ -314,7 +314,7 @@ name
 | addFood | 添加菜单 | token | name, img, price | True/False |
 | editFood | 编辑菜单 | token | food_id, name, img, price | True/False |
 | removeFood | 删除菜单 | token | food_id | True/False |
-| getFoods | 获取某用户的菜单 | token | user_id| True/False |
+| getFoods | 获取某用户的菜单 | token | user_id| List<Food> |
 | orderFood | 点菜 | token | food_id | True/False |
 | cookieFood | 菜品交付 | token | order_id | True/False |
 | CommentFood | 评价菜品 | token | order_id, text, imgs[] | True/False |
