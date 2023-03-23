@@ -86,6 +86,8 @@ img头像
 
 amount余额
 
+productivity生产力
+
 ## family家庭表
 
 id
@@ -104,7 +106,7 @@ user_id
 
 is_admin
 
-type家庭角色
+family_name家庭中的名字
 
 ## mission任务表
 
@@ -164,7 +166,7 @@ from_user_id
 
 to_user_id
 
-status状态（未完成，已完成）
+status状态（未完成，已完成，已关闭）
 
 type_id
 
@@ -242,79 +244,95 @@ name
 
 # 接口
 
-register(phone, pwd, name)
+## 登录注册
 
-login(phone, pwd)
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| register | 注册 | 无 | phone, pwd, name | True/False |
+| sendCaptcha | 发送验证码 | 无 | phone | True/False |
+| VerifyCaptcha | 手机验证 | 无 | phone, captcha | True/False |
+| login | 登录 | 无 | phone, pwd | token |
+| logout | 登出 | token | 无 | True/False |
 
-logout()
+## 用户
 
-getImageByid(img_id)
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| getUser | 获取当前用户信息 | token | 无 | User |
+| getUserByPhone | 根据手机号获取用户信息 | token | phone | User |
+| editUserInfo | 修改用户信息 | token | name, img | True/False |
 
-editUserInfo(name, img)
+## 家庭
 
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| createFamily | 创建一个家庭 | token | name | True/False |
+| editFamily | 修改家庭名称 | token | name | True/False |
+| removeFamily | 删除一个家庭 | token | familyId | True/False |
+| getMyFamilies | 获取用户相关家庭 | token | 无 | List<Family> |
+| chengeFamily | 切换用户当前家庭 | token | familyId | True/False |
+| addFamilyMember | 添加一个成员 | token | familyId, userId, familyName, isAdmin | True/False |
+| removeFamilyMember | 删除一个成员 | token | familyId, userId | True/False |
+| getFamilyMember | 获取家庭全部成员 | token | familyId | List<User> |
 
-createFamily(name)
+## 任务
 
-editFamily(name)
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| addDailyMission | 创建一个日常任务 | token | title, text, Image, price, startTime, cycle | True/False |
+| addRewardMission | 创建一个悬赏任务 | token | title, text, Image, price, deadline | True/False |
+| editDailyMisson | 修改日常任务 | token | misson_id, title, text, Image, price, startTime, cycle | True/False |
+| editRewardMisson | 修改悬赏任务 | token | misson_id, title, text, Image, price, deadline | True/False |
+| removeDailyMisson | 删除日常任务 | token | misson_id | True/False |
+| removeRewardMisson | 删除悬赏任务 | token | misson_id | True/False |
+| closeDailyMisson| 关闭日常任务 | token | misson_id | True/False |
+| openDailyMisson| 开启日常任务 | token | misson_id | True/False |
+| getDailyMission | 获取日常任务表 | token | 无 | List<Mission> |
+| getRewardMission | 获取悬赏任务表 | token | 无 | List<Mission> |
+| acceptMission | 接受任务 | token | mission_id | True/False |
+| reacceptMission | 取消接受任务 | token | order_id | True/False |
+| doneMission | 交付任务 | token | order_id, text, imgs[] | True/False |
+| commentMisson | 评价交付结果 | token | order_id, text, imgs[] | True/False |
 
-List<Family> getMyFamilies()
+## 商品
 
-Family getFamily()
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| addGoods | 添加商品 | token | name, description, goodsImgs[], price | True/False |
+| removeGoods | 删除商品 | token | goodsId | True/False |
+| editGoods | 编辑商品 | token | goodsId, name, description, goodsImgs[], price | True/False |
+| getGoods | 获取用户全部商品 | token | userId | List<Goods> |
+| buyGoods | 购买商品 | token | goods_id | True/False |
+| returnGoods | 取消购买 | token | order_id | True/False |
+| deliverGoods | 交付商品 | token | order_id, text, imgs[] | True/False |
+| commentGoods | 评价交付结果 | token | order_id, text, imgs[] | True/False |
 
-addFamilyMember(familyId, phone, name, type, isAdmin)
+## 点菜
 
-removeFamilyMember(familyId, phone)
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| addFood | 添加菜单 | token | name, img, price | True/False |
+| editFood | 编辑菜单 | token | food_id, name, img, price | True/False |
+| removeFood | 删除菜单 | token | food_id | True/False |
+| getFoods | 获取某用户的菜单 | token | user_id| True/False |
+| orderFood | 点菜 | token | food_id | True/False |
+| cookieFood | 菜品交付 | token | order_id | True/False |
+| CommentFood | 评价菜品 | token | order_id, text, imgs[] | True/False |
 
+## 历史记录
 
-addDailyMission(family_id, title, text, Image, price, start_time, cycle);
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| getHistory | 获取操作记录 | token | current, page | List<History> |
+| getHistoryByUser | 获取某个家庭成员的操作记录 | token | userId, current, page | List<History> |
 
-addRewardMission(family_id, title, text, Image, price, deadline)
+## 其他
 
-closeDailyMisson(misson_id)
+| 接口 | 描述 | header | 参数 | 返回值 |
+| ---- | ---- | ---- | ---- | ---- |
+| getImageByid | 根据id获取图片 | token | imgId | byte[] |
+| getOrders | 获取我的订单 | token | 无 | List<Order> |
+| getHisoryOrders | 获取我的历史订单 | token | 无 | List<Order> |
+| getUserAmountFlow | 获取用户积分流水 | token | userId | List<Order> |
+| getFamilyAmountFlow | 获取家庭积分流水 | token | 无 | List<Order> |
 
-openDailyMisson(misson_id)
-
-removeDailyMisson(misson_id)
-
-List<Mission> getDailyMission(family_id)
-
-List<Mission> getRewardMission(family_id)
-
-removeRewardMisson(misson_id)
-
-acceptMission(mission_id)
-
-reacceptMission(order_id)
-
-doneMission(order_id, text, imgs[])
-
-commentMisson(order_id, text, imgs[])
-
-
-addGoods(family_id, name, description, goodsImgs[], price)
-
-removeGoods(goods_id)
-
-editGoods(goods_id, name, description, goodsImgs[], price)
-
-getGoods(user_id)
-
-buyGoods(goods_id)
-
-
-addFood(name, img, price)
-
-editFood(food_id, name, img, price)
-
-removeFood(food_id)
-
-getFoods(user_id)
-
-orderFood(food_id)
-
-cookieFood(order_id)
-
-
-getHistoryByFamily()
-
-getHistoryByUserAndFamily(user_id)
