@@ -276,6 +276,7 @@ name
 | ---- | ---- | ---- | ---- | ---- |
 | getUser | 获取当前用户信息 | token | 无 | User |
 | getUserByPhone | 根据手机号获取用户信息 | token | phone | User |
+| getUserById | 根据手机号获取用户信息 | token | userId | User |
 | editUserInfo | 修改用户信息 | token | name, img | True/False |
 
 ## 家庭
@@ -286,7 +287,6 @@ name
 | editFamily | 修改家庭名称 | token | name | True/False |
 | removeFamily | 删除一个家庭 | token | familyId | True/False |
 | getMyFamilies | 获取用户相关家庭 | token | 无 | List<Family> |
-| chengeFamily | 切换用户当前家庭 | token | familyId | True/False |
 | inviteFamilyMember | 邀请成员 | token | familyId, userId | True/False |
 | editFamilyMember | 修改成员信息 | token | familyId, userId, familyName, isAdmin | True/False |
 | editFamilySelf | 修改自身信息 | token | familyId, userId, familyName | True/False |
