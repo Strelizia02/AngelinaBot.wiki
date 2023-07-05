@@ -194,6 +194,8 @@
 
 ## family_user家庭关系表
 
+|字段|
+|-----|
 |id|
 |family_id|
 |user_id|
