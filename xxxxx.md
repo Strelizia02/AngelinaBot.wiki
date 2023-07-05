@@ -63,5 +63,28 @@
 |is_delete|
 
 ##Tags_daymic
+|字段|
+|-----|
 |tag_id|
 |daymic_id|
+
+## 商品
+|字段|
+|-----|
+|id|
+|title|
+|imgs|
+|family_id|
+|description|
+|price|
+|create_user|
+
+## 订单
+|字段|
+|-----|
+|id|
+|goods_id|
+|to_user_id|
+|status|
+|order_time|
+|cashing_time|
