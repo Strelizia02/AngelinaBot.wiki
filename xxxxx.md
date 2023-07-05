@@ -66,7 +66,7 @@
 |daymic_id|
 |bound_id|
 
-##评论
+## 评论
 
 |字段|
 |-----|
@@ -77,14 +77,14 @@
 |father_type|
 |is_delete|
 
-##点赞
+## 点赞
 
 |字段|
 |-----|
 |user_id|
 |daymic_id|
 
-##Tags
+## Tags
 
 |字段|
 |-----|
@@ -94,7 +94,7 @@
 |tag|
 |is_delete|
 
-##Tags_daymic
+## Tags_daymic
 
 |字段|
 |-----|
@@ -153,57 +153,63 @@
 |dinner/launch|
 |status|
 
+## history历史记录表
+|字段|
+|-----|
+|id|
+|time|
+|description|
+|user_id|
+|family_id|
+|link_id|
+|link_type|
+
+## image图片表
+|字段|
+|-----|
+|id|
+|path|
+|name|
+
 ## user用户表
 
-id
-
-phone
-
-pwd
-
-name
-
-img头像
-
-amount余额
-
-productivity生产力
+|字段|
+|-----|
+|id|
+|phone|
+|pwd|
+|name|
+|img|
+|amount|
+|productivity|
 
 ## family家庭表
 
-id
-
-name
-
-create_user
-
-productivity总生产力=完成的所有任务积分总和
+|字段|
+|-----|
+|id|
+|name|
+|create_user|
+|productivity|
 
 ## family_user家庭关系表
 
-id
-
-family_id
-
-user_id
-
-is_admin
-
-family_name家庭中的名字
+|id|
+|family_id|
+|user_id|
+|is_admin|
+|family_name|
 
 ## family_invite家庭加入申请表
 
-id
-
-family_id
-
-to_user_id
-
-from_user_id
-
-add_user_id
-
-agree
+|字段|
+|-----|
+|id|
+|family_id|
+|to_user_id|
+|from_user_id|
+|add_user_id|
+|agree|
 
 # 接口
 
