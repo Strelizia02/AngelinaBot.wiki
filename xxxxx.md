@@ -34,7 +34,8 @@
 |update_time|
 |text|
 |imgs|
-|mission_id|
+|bund_id|
+|bund_type|
 |is_delete|
 
 ##评论
