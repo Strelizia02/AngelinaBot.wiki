@@ -146,7 +146,8 @@
 |foods_id|
 |create_user|
 |create_time|
-|update_time|
+|date|
+|dinner/launch|
 |status|
 
 ## user用户表
