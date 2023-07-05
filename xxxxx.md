@@ -28,6 +28,7 @@
 |text|
 |imgs|
 |amount|
+|is_cash|
 |do_user|
 |type|
 |status|
