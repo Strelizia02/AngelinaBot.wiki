@@ -31,6 +31,7 @@
 |is_cash|
 |do_user|
 |type|
+|daily_id|
 |status|
 
 ## 日常发布
